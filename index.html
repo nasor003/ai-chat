@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My AI Chat</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #343541;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+        }
+
+        #chat {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .user {
+            text-align: right;
+            margin: 10px;
+        }
+
+        .bot {
+            text-align: left;
+            margin: 10px;
+        }
+
+        #inputBox {
+            display: flex;
+            padding: 10px;
+            background: #40414f;
+        }
+
+        input {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            margin-left: 10px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="chat"></div>
+
+<div id="inputBox">
+    <input id="userInput" placeholder="Type a message..." />
+    <button onclick="send()">Send</button>
+</div>
+
+<script>
+function send() {
+    let input = document.getElementById("userInput").value;
+
+    if (input == "") return;
+
+    let chat = document.getElementById("chat");
+
+    chat.innerHTML += "<div class='user'>" + input + "</div>";
+
+    let text = input.toLowerCase();
+    let reply = "ما فهمت 😅 / I don't understand";
+
+    // تحيات
+    if (text == "hello" || text == "hi" || input == "مرحبا" || input == "هلا") {
+        reply = "اهلا 👋 / Hi 👋";
+    }
+
+    // كيف حالك
+    else if (text == "how are you" || input == "كيف حالك") {
+        reply = "انا بخير 😄 / I'm good 😄";
+    }
+
+    // الاسم
+    else if (text == "what is your name" || input == "ما اسمك") {
+        reply = "انا AI بسيط 🤖 / I am a simple AI 🤖";
+    }
+
+    // وداع
+    else if (text == "bye" || input == "مع السلامة") {
+        reply = "مع السلامة 👋 / Goodbye 👋";
+    }
+
+    chat.innerHTML += "<div class='bot'>" + reply + "</div>";
+
+    document.getElementById("userInput").value = "";
+    chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
